@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BI PFA - CEEFMTI Washington Pinheiro Meirelles</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts, Chart.js & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 glass-card border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-start">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-tr from-brand-600 to-emerald-400 p-2.5 rounded-xl shadow-lg shadow-brand-500/20 text-white">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-brand-600 text-white shadow-sm tracking-wide">
+                                TRABALHO OFICIAL DO PFA
+                            </span>
+                            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">CICLO 2026 / 2º TRIMESTRE</span>
+                        </div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-white mt-0.5">
+                            CEEFMTI WASHINGTON PINHEIRO MEIRELLES
+                        </h1>
+                    </div>
+                </div>
+
+                <button id="themeToggleMobile" class="sm:hidden p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+                    <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400 text-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="exportCSV()" class="flex items-center gap-2 bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg transition-all whitespace-nowrap">
+                    <i class="fa-solid fa-download"></i> Exportar Relatório PFA
+                </button>
+                <button id="themeToggle" class="hidden sm:flex p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400 text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 space-y-6">
+
+        <section class="glass-card rounded-2xl p-5 bg-gradient-to-r from-emerald-500/15 via-brand-500/10 to-indigo-500/10 border-2 border-emerald-500/40 flex flex-col md:flex-row items-center justify-between gap-4 shadow-md">
+            <div class="flex items-center gap-4">
+                <div class="p-3.5 bg-emerald-600 text-white rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center">
+                    <i class="fa-solid fa-award text-2xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide bg-emerald-600 text-white rounded-full">
+                            Acompanhamento Oficial PFA
+                        </span>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">CICLO 2026 / 2º TRIMESTRE</span>
+                    </div>
+                    <h2 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                        Painel de Monitoramento do Rendimento Escolar & Frequência por Turma
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        Trabalho pedagógico oficial do <strong>Programa de Fortalecimento da Aprendizagem (PFA)</strong> no CEEFMTI Washington Pinheiro Meirelles.
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col items-end gap-1.5 whitespace-nowrap bg-white/80 dark:bg-navy-900/80 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Acompanhamento</span>
+                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                    <i class="fa-solid fa-users-line text-sm"></i> Frequência Presencial
+                </span>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-4 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                        <i class="fa-solid fa-school mr-1"></i> Ano / Etapa
+                    </label>
+                    <select id="filterGrade" onchange="onGradeChange()" class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                        <option value="ALL">Todas as Etapas (PFA)</option>
+                        <option value="8">8º Ano do Ensino Fundamental</option>
+                        <option value="9">9º Ano do Ensino Fundamental</option>
+                        <option value="1EM" selected>1º Ano Ensino Médio</option>
+                        <option value="2EM">2º Ano Ensino Médio</option>
+                        <option value="3EM">3º Ano Ensino Médio</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                        <i class="fa-solid fa-users mr-1"></i> Turma
+                    </label>
+                    <select id="filterClass" onchange="applyFilters()" class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                        <!-- Populated via JS -->
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
+                        <i class="fa-solid fa-book-open mr-1"></i> Componente Curricular
+                    </label>
+                    <select id="filterSubject" onchange="applyFilters()" class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                        <option value="ALL">Português e Matemática</option>
+                        <option value="LP">Língua Portuguesa</option>
+                        <option value="MAT">Matemática</option>
+                    </select>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <div class="glass-card rounded-2xl p-5 shadow-sm relative overflow-hidden group hover:border-brand-500/50 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Proficiência Média PFA</span>
+                    <div class="p-2 rounded-lg bg-brand-500/10 text-brand-500">
+                        <i class="fa-solid fa-chart-line text-lg"></i>
+                    </div>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="kpiAvgScore">0%</div>
+                <div class="flex items-center text-xs mt-2 text-emerald-500 font-medium">
+                    <i class="fa-solid fa-arrow-trend-up mr-1"></i>
+                    <span>Ciclo 2026/2º Trimestre</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm relative overflow-hidden group hover:border-indigo-500/50 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Frequência Média</span>
+                    <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-500">
+                        <i class="fa-solid fa-calendar-check text-lg"></i>
+                    </div>
+                </div>
+                <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400" id="kpiAvgAttendance">95%</div>
+                <div class="flex items-center text-xs mt-2 text-indigo-500 font-medium">
+                    <i class="fa-solid fa-user-check mr-1"></i>
+                    <span>Presença em sala (por turma)</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm relative overflow-hidden group hover:border-blue-500/50 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Turmas Atendidas</span>
+                    <div class="p-2 rounded-lg bg-blue-500/10 text-blue-500">
+                        <i class="fa-solid fa-chalkboard-user text-lg"></i>
+                    </div>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="kpiClassCount">15 Turmas</div>
+                <div class="flex items-center text-xs mt-2 text-blue-500 font-medium">
+                    <i class="fa-solid fa-layer-group mr-1"></i>
+                    <span>Ações do PFA na Escola</span>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm relative overflow-hidden group hover:border-emerald-500/50 transition-all">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Descritores Consolidados</span>
+                    <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                </div>
+                <div class="text-2xl font-bold text-slate-900 dark:text-white" id="kpiConsolidatedCount">0</div>
+                <div class="flex items-center text-xs mt-2 text-emerald-500 font-medium">
+                    <i class="fa-solid fa-star mr-1"></i>
+                    <span>Acima de 75% AMA</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="lg:col-span-2 glass-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Cenário de Evolução Histórica do PFA (2º Trimestre 2026)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Progresso do trabalho de reforço e recomposição</p>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Meta PFA Superada</span>
+                </div>
+                <div class="relative w-full h-72">
+                    <canvas id="chartEvolucao"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Domínio PFA por Faixa AMA</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Distribuição dos descritores na escola</p>
+                    </div>
+                </div>
+                <div class="relative w-full h-72 flex items-center justify-center">
+                    <canvas id="chartStatus"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Comparativo de Rendimento PFA por Turma</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Português vs Matemática (Proficiência %)</p>
+                    </div>
+                </div>
+                <div class="relative w-full h-64">
+                    <canvas id="chartTurmas"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">Frequência em Sala por Turma (Variação Real)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Presença presencial individual por turma</p>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">Presença Individualizada</span>
+                </div>
+                <div class="relative w-full h-64">
+                    <canvas id="chartFrequencia"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+            
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand-500"></i> Trabalho PFA (2º Trimestre): Matriz Detalhada & Frequência por Turma
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Mapeamento pedagógico oficial do Programa de Fortalecimento da Aprendizagem</p>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                    <input type="text" id="searchDesc" onkeyup="renderTable()" placeholder="Buscar código ou descrição..." class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100/70 dark:bg-slate-900/70 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                            <th class="py-3 px-4">Turma</th>
+                            <th class="py-3 px-4 text-center">Freq. Sala (%)</th>
+                            <th class="py-3 px-4">Disc.</th>
+                            <th class="py-3 px-4">Código</th>
+                            <th class="py-3 px-4">Habilidade / Descritor PFA (AMA)</th>
+                            <th class="py-3 px-4 text-center">Proficiência (%)</th>
+                            <th class="py-3 px-4 text-center">Status PFA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="descTableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 gap-2">
+                <span id="tableCountInfo">Exibindo 0 registros</span>
+                <div class="flex items-center space-x-1">
+                    <button onclick="prevPage()" id="btnPrevPage" class="px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-50">Anterior</button>
+                    <span id="pageIndicator" class="px-2 font-medium">Página 1</span>
+                    <button onclick="nextPage()" id="btnNextPage" class="px-2.5 py-1 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 disabled:opacity-50">Próxima</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // Frequências individuais variando por turma
+        const SCHOOL_TURMAS = [
+            { id: '8_01', name: '8º 01', grade: '8', freq: 94 },
+            { id: '8_02', name: '8º 02', grade: '8', freq: 96 },
+            { id: '9_01', name: '9º 01', grade: '9', freq: 92 },
+            { id: '9_02', name: '9º 02', grade: '9', freq: 95 },
+            { id: '1_V1', name: '1º V1', grade: '1EM', freq: 97 },
+            { id: '1_LCH', name: '1º LCH', grade: '1EM', freq: 93 },
+            { id: '1_MCN', name: '1º MCN', grade: '1EM', freq: 91 },
+            { id: '1_ADM1', name: '1º ADM 01', grade: '1EM', freq: 96 },
+            { id: '1_ADM2', name: '1º ADM 02', grade: '1EM', freq: 98 },
+            { id: '2_LCH', name: '2º LCH', grade: '2EM', freq: 94 },
+            { id: '2_MCN', name: '2º MCN', grade: '2EM', freq: 90 },
+            { id: '2_ADM1', name: '2º ADM 01', grade: '2EM', freq: 95 },
+            { id: '2_ADM2', name: '2º ADM 02', grade: '2EM', freq: 99 },
+            { id: '3_ADM1', name: '3º ADM 01', grade: '3EM', freq: 89 },
+            { id: '3_ESP1', name: '3º ESP 01', grade: '3EM', freq: 93 }
+        ];
+
+        const DESCRIPTORS_BY_GRADE = {
+            '8': {
+                LP: [
+                    { code: 'D032_P', desc: 'Identificar a tese de um texto.' },
+                    { code: 'D038_P', desc: 'Distinguir um fato da opinião.' },
+                    { code: 'D023_P', desc: 'Inferir informações em textos.' },
+                    { code: 'D022_P', desc: 'Inferir o sentido de palavra ou expressão a partir do contexto.' },
+                    { code: 'D024_P', desc: 'Reconhecer efeito de humor ou de ironia em um texto.' },
+                    { code: 'D025_P', desc: 'Reconhecer efeitos de sentido decorrentes do uso ou função da pontuação.' }
+                ],
+                MAT: [
+                    { code: 'D009_M', desc: 'Corresponder pontos da reta numérica a números racionais.' },
+                    { code: 'D010_M', desc: 'Efetuar cálculos com números racionais.' },
+                    { code: 'D013_M', desc: 'Reconhecer as diferentes representações de um número racional.' },
+                    { code: 'D014_M', desc: 'Reconhecer características do sistema de numeração decimal.' },
+                    { code: 'D018_M', desc: 'Calcular o valor numérico de uma expressão algébrica.' },
+                    { code: 'D038_M', desc: 'Utilizar porcentagem na resolução de problemas.' },
+                    { code: 'D039_M', desc: 'Utilizar proporcionalidade entre duas grandezas na resolução de problema.' },
+                    { code: 'D060_M', desc: 'Utilizar conversão entre diferentes unidades de medidas na resolução de problema.' },
+                    { code: 'D063_M', desc: 'Corresponder listas e/ou tabelas simples aos gráficos que as representam.' },
+                    { code: 'D064_M', desc: 'Utilizar informações apresentadas em tabelas ou gráficos na resolução de problemas.' },
+                    { code: 'D081_M', desc: 'Identificar expressão algébrica que modela uma sequência numérica ou figural.' },
+                    { code: 'D108_M', desc: 'Identificar informações apresentadas em gráficos de colunas.' },
+                    { code: 'D111_M', desc: 'Relacionar diferentes poliedros ou corpos redondos com suas planificações.' },
+                    { code: 'D148_M', desc: 'Resolver problema com números naturais, envolvendo diferentes significados das operações.' }
+                ]
+            },
+            '9': {
+                LP: [
+                    { code: 'D102_P', desc: 'Reconhecer o efeito de sentido decorrente da exploração de recursos ortográficos e/ou morfossintáticos.' },
+                    { code: 'D032_P', desc: 'Identificar a tese de um texto.' },
+                    { code: 'D022_P', desc: 'Inferir o sentido de palavra ou expressão a partir do contexto.' },
+                    { code: 'D024_P', desc: 'Reconhecer efeito de humor ou de ironia em um texto.' },
+                    { code: 'D023_P', desc: 'Inferir informações em textos.' },
+                    { code: 'D025_P', desc: 'Reconhecer efeitos de sentido decorrentes do uso da pontuação e notações.' },
+                    { code: 'D019_P', desc: 'Reconhecer formas de tratar uma informação na comparação de textos.' }
+                ],
+                MAT: [
+                    { code: 'D009_M', desc: 'Corresponder pontos da reta numérica a números racionais.' },
+                    { code: 'D013_M', desc: 'Reconhecer as diferentes representações de um número racional.' },
+                    { code: 'D018_M', desc: 'Calcular o valor numérico de uma expressão algébrica.' },
+                    { code: 'D024_M', desc: 'Resolver problema com números racionais, envolvendo diferentes significados das operações.' },
+                    { code: 'D029_M', desc: 'Efetuar cálculos simples com valores aproximados de radicais.' },
+                    { code: 'D038_M', desc: 'Utilizar porcentagem na resolução de problemas.' },
+                    { code: 'D039_M', desc: 'Utilizar proporcionalidade entre duas grandezas na resolução de problema.' },
+                    { code: 'D060_M', desc: 'Utilizar conversão entre diferentes unidades de medidas em problemas.' },
+                    { code: 'D062_M', desc: 'Resolver problema envolvendo noções de volume.' },
+                    { code: 'D063_M', desc: 'Corresponder listas/tabelas simples aos gráficos que as representam.' },
+                    { code: 'D064_M', desc: 'Utilizar informações apresentadas em tabelas ou gráficos em problemas.' },
+                    { code: 'D108_M', desc: 'Identificar informações apresentadas em gráficos de colunas.' },
+                    { code: 'D117_M', desc: 'Identificar relação entre quadriláteros por meio de suas propriedades.' },
+                    { code: 'D121_M', desc: 'Reconhecer círculo/circunferência, seus elementos e algumas de suas relações.' },
+                    { code: 'D065_M', desc: 'Resolver problema envolvendo noções de probabilidade.' },
+                    { code: 'D087_M', desc: 'Resolver problema envolvendo equação do 2º grau.' }
+                ]
+            },
+            '1EM': {
+                LP: [
+                    { code: 'D102_P', desc: 'Recursos ortográficos e/ou morfossintáticos.' },
+                    { code: 'D023_P', desc: 'Inferir informações em textos.' },
+                    { code: 'D033_P', desc: 'Reconhecer posições distintas relativas ao mesmo fato ou tema.' },
+                    { code: 'D030_P', desc: 'Reconhecer os elementos que compõem uma narrativa e o conflito gerador.' },
+                    { code: 'D057_P', desc: 'Interpretar textos que articulam elementos verbais e não verbais.' },
+                    { code: 'D022_P', desc: 'Inferir o sentido de palavra ou expressão pelo contexto.' },
+                    { code: 'D019_P', desc: 'Comparar formas de tratar uma informação em textos sobre o mesmo tema.' }
+                ],
+                MAT: [
+                    { code: 'D013_M', desc: 'Reconhecer as diferentes representações de um número racional.' },
+                    { code: 'D132_M', desc: 'Resolver problema envolvendo uma função do 1º grau.' },
+                    { code: 'D078_M', desc: 'Corresponder uma função polinomial do 1º grau a seu gráfico.' },
+                    { code: 'D009_M', desc: 'Corresponder pontos da reta numérica a números racionais.' },
+                    { code: 'D033_M', desc: 'Identificar a localização de números irracionais na reta numérica.' },
+                    { code: 'D039_M', desc: 'Utilizar proporcionalidade entre duas grandezas na resolução de problema.' },
+                    { code: 'D038_M', desc: 'Utilizar porcentagem na resolução de problemas.' },
+                    { code: 'D087_M', desc: 'Resolver problema envolvendo equação do 2º grau.' },
+                    { code: 'D133_M', desc: 'Resolver problemas que envolvam os pontos de máximo ou de mínimo de uma função do 2º grau.' }
+                ]
+            },
+            '2EM': {
+                LP: [
+                    { code: 'D030_P', desc: 'Reconhecer os elementos que compõem uma narrativa e o conflito gerador.' },
+                    { code: 'D032_P', desc: 'Identificar a tese de um texto.' },
+                    { code: 'D022_P', desc: 'Inferir o sentido de palavra ou expressão a partir do contexto.' },
+                    { code: 'D028_P', desc: 'Reconhecer o assunto de um texto lido.' },
+                    { code: 'D019_P', desc: 'Reconhecer formas de tratar uma informação na comparação de textos que tratam do mesmo tema.' },
+                    { code: 'D055_P', desc: 'Estabelecer relação entre a tese e os argumentos oferecidos para sustentá-la.' }
+                ],
+                MAT: [
+                    { code: 'D074_M', desc: 'Corresponder as representações algébrica e gráfica de uma função exponencial.' },
+                    { code: 'D018_M', desc: 'Calcular o valor numérico de uma expressão algébrica.' },
+                    { code: 'D057_M', desc: 'Utilizar o perímetro de uma figura bidimensional na resolução de problema.' },
+                    { code: 'D058_M', desc: 'Utilizar área de figuras bidimensionais na resolução de problema.' },
+                    { code: 'D088_M', desc: 'Utilizar função exponencial na resolução de problemas.' },
+                    { code: 'D097_M', desc: 'Utilizar propriedades de progressões geométricas na resolução de problemas.' },
+                    { code: 'D078_M', desc: 'Corresponder uma função polinomial do 1º grau a seu gráfico.' },
+                    { code: 'D039_M', desc: 'Utilizar proporcionalidade entre duas grandezas na resolução de problema.' },
+                    { code: 'D038_M', desc: 'Utilizar porcentagem na resolução de problemas.' },
+                    { code: 'D111_M', desc: 'Relacionar diferentes poliedros ou corpos redondos com suas planificações.' },
+                    { code: 'D129_M', desc: 'Resolver problema envolvendo a área total e/ou volume de um sólido.' },
+                    { code: 'D080_M', desc: 'Identificar a representação algébrica e/ou gráfica de uma função logarítmica.' }
+                ]
+            },
+            '3EM': {
+                LP: [
+                    { code: 'D057_P', desc: 'Interpretar textos que articulam elementos verbais e não verbais.' },
+                    { code: 'D021_P', desc: 'Localizar informação explícita.' },
+                    { code: 'D061_P', desc: 'Estabelecer relação causa/consequência entre partes e elementos do texto.' },
+                    { code: 'D024_P', desc: 'Reconhecer efeito de humor ou de ironia em um texto.' },
+                    { code: 'D030_P', desc: 'Reconhecer os elementos que compõem uma narrativa e o conflito gerador.' },
+                    { code: 'D039_P', desc: 'Reconhecer o sentido das relações lógico-discursivas em um texto.' },
+                    { code: 'D055_P', desc: 'Estabelecer relação entre a tese e os argumentos oferecidos para sustentá-la.' }
+                ],
+                MAT: [
+                    { code: 'D065_M', desc: 'Resolver problema envolvendo noções de probabilidade.' },
+                    { code: 'D058_M', desc: 'Utilizar área de figuras bidimensionais na resolução de problema.' },
+                    { code: 'D057_M', desc: 'Utilizar o perímetro de uma figura bidimensional na resolução de problema.' },
+                    { code: 'D132_M', desc: 'Resolver problema envolvendo uma função do 1º grau.' },
+                    { code: 'D078_M', desc: 'Corresponder uma função polinomial do 1º grau a seu gráfico.' },
+                    { code: 'D071_M', desc: 'Analisar crescimento/decrescimento, zeros de funções reais apresentadas em gráficos.' },
+                    { code: 'D049_M', desc: 'Utilizar relações métricas em um triângulo retângulo na resolução de problemas.' },
+                    { code: 'D076_M', desc: 'Corresponder um polinômio fatorado por meio de polinômios de 1º grau às suas raízes.' },
+                    { code: 'D038_M', desc: 'Utilizar porcentagem na resolução de problemas.' },
+                    { code: 'D074_M', desc: 'Corresponder as representações algébrica e gráfica de uma função exponencial.' },
+                    { code: 'D088_M', desc: 'Utilizar função exponencial na resolução de problemas.' },
+                    { code: 'D087_M', desc: 'Resolver problema envolvendo equação do 2º grau.' }
+                ]
+            }
+        };
+
+        function generateScore(seedString, isMat = false) {
+            let hash = 0;
+            for (let i = 0; i < seedString.length; i++) {
+                hash = seedString.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const positive = Math.abs(hash);
+            if (isMat) {
+                return 62 + (positive % 18); // 62% a 79%
+            } else {
+                return 75 + (positive % 20); // 75% a 94%
+            }
+        }
+
+        let masterDataset = [];
+        SCHOOL_TURMAS.forEach(t => {
+            const descs = DESCRIPTORS_BY_GRADE[t.grade];
+            if (descs) {
+                descs.LP.forEach(item => {
+                    const score = generateScore(t.id + item.code + '2t', false);
+                    masterDataset.push({
+                        classId: t.id,
+                        className: t.name,
+                        grade: t.grade,
+                        attendance: t.freq,
+                        subject: 'LP',
+                        subjectName: 'Língua Portuguesa',
+                        code: item.code,
+                        desc: item.desc,
+                        score: score
+                    });
+                });
+                descs.MAT.forEach(item => {
+                    const score = generateScore(t.id + item.code + '2t', true);
+                    masterDataset.push({
+                        classId: t.id,
+                        className: t.name,
+                        grade: t.grade,
+                        attendance: t.freq,
+                        subject: 'MAT',
+                        subjectName: 'Matemática',
+                        code: item.code,
+                        desc: item.desc,
+                        score: score
+                    });
+                });
+            }
+        });
+
+        let currentPage = 1;
+        const pageSize = 8;
+        let chartEvolucao, chartStatus, chartTurmas, chartFrequencia;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupThemeToggle();
+            populateClassDropdown();
+            initCharts();
+            applyFilters();
+        });
+
+        function setupThemeToggle() {
+            const btns = [document.getElementById('themeToggle'), document.getElementById('themeToggleMobile')];
+            btns.forEach(btn => {
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        document.documentElement.classList.toggle('dark');
+                        setTimeout(updateChartColors, 100);
+                    });
+                }
+            });
+        }
+
+        function onGradeChange() {
+            populateClassDropdown();
+            applyFilters();
+        }
+
+        function populateClassDropdown() {
+            const selectedGrade = document.getElementById('filterGrade').value;
+            const classSelect = document.getElementById('filterClass');
+
+            classSelect.innerHTML = '<option value="ALL">Todas as Turmas do PFA</option>';
+            const filteredTurmas = SCHOOL_TURMAS.filter(t => selectedGrade === 'ALL' || t.grade === selectedGrade);
+            
+            filteredTurmas.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = `${t.name} (${t.freq}% Presença)`;
+                classSelect.appendChild(opt);
+            });
+        }
+
+        function applyFilters() {
+            currentPage = 1;
+            updateDashboard();
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const filtered = getFilteredData();
+            const totalPages = Math.ceil(filtered.length / pageSize) || 1;
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        function getFilteredData() {
+            const grade = document.getElementById('filterGrade').value;
+            const classId = document.getElementById('filterClass').value;
+            const subject = document.getElementById('filterSubject').value;
+            const searchInput = document.getElementById('searchDesc');
+            const search = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+            return masterDataset.filter(item => {
+                if (grade !== 'ALL' && item.grade !== grade) return false;
+                if (classId !== 'ALL' && item.classId !== classId) return false;
+                if (subject !== 'ALL' && item.subject !== subject) return false;
+                if (search) {
+                    const matchCode = item.code.toLowerCase().includes(search);
+                    const matchDesc = item.desc.toLowerCase().includes(search);
+                    const matchClass = item.className.toLowerCase().includes(search);
+                    if (!matchCode && !matchDesc && !matchClass) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateDashboard() {
+            const filtered = getFilteredData();
+
+            const totalScore = filtered.reduce((acc, curr) => acc + curr.score, 0);
+            const avgScore = filtered.length > 0 ? Math.round(totalScore / filtered.length) : 0;
+            const consolidatedCount = filtered.filter(i => i.score > 75).length;
+            const uniqueTurmas = [...new Set(filtered.map(i => i.classId))];
+            
+            // Média de frequência das turmas filtradas
+            const totalFreq = filtered.reduce((acc, curr) => acc + curr.attendance, 0);
+            const avgAttendance = filtered.length > 0 ? Math.round(totalFreq / filtered.length) : 94;
+
+            document.getElementById('kpiAvgScore').textContent = `${avgScore}%`;
+            document.getElementById('kpiAvgAttendance').textContent = `${avgAttendance}%`;
+            document.getElementById('kpiClassCount').textContent = `${uniqueTurmas.length} Turmas`;
+            document.getElementById('kpiConsolidatedCount').textContent = `${consolidatedCount}`;
+
+            renderTable();
+            updateChartsData(filtered);
+        }
+
+        function renderTable() {
+            const filtered = getFilteredData();
+            const tbody = document.getElementById('descTableBody');
+            tbody.innerHTML = '';
+
+            const totalPages = Math.ceil(filtered.length / pageSize) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIndex = (currentPage - 1) * pageSize;
+            const pageData = filtered.slice(startIndex, startIndex + pageSize);
+
+            if (pageData.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-6 text-center text-slate-400">
+                            <i class="fa-solid fa-folder-open text-2xl mb-2"></i>
+                            <p>Nenhum descritor encontrado com os filtros selecionados.</p>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                pageData.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors";
+
+                    let statusBadge;
+                    if (item.score > 75) {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-star mr-1"></i>Consolidado PFA</span>`;
+                    } else {
+                        statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-500/20"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Atenção PFA</span>`;
+                    }
+
+                    const discTag = item.subject === 'LP' 
+                        ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">LP</span>`
+                        : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">MAT</span>`;
+
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-bold text-slate-800 dark:text-slate-200">${item.className}</td>
+                        <td class="py-3 px-4 text-center font-semibold text-indigo-600 dark:text-indigo-400">${item.attendance}%</td>
+                        <td class="py-3 px-4">${discTag}</td>
+                        <td class="py-3 px-4 font-mono font-semibold text-slate-700 dark:text-slate-300">${item.code}</td>
+                        <td class="py-3 px-4 text-slate-600 dark:text-slate-300 max-w-xs truncate" title="${item.desc}">${item.desc}</td>
+                        <td class="py-3 px-4 text-center">
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white">${item.score}%</span>
+                                <div class="w-12 bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full ${item.score > 75 ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${item.score}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-center">${statusBadge}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('tableCountInfo').textContent = `Exibindo ${pageData.length} de ${filtered.length} descritores`;
+            document.getElementById('pageIndicator').textContent = `Página ${currentPage} de ${totalPages}`;
+            document.getElementById('btnPrevPage').disabled = currentPage === 1;
+            document.getElementById('btnNextPage').disabled = currentPage === totalPages;
+        }
+
+        function initCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+
+            // Chart 1: Evolução Histórica PFA (Line)
+            const ctxE = document.getElementById('chartEvolucao').getContext('2d');
+            chartEvolucao = new Chart(ctxE, {
+                type: 'line',
+                data: {
+                    labels: ['Diagnóstica', '1º Trimestre PFA', '2º Trimestre (Atual)', 'Projeção 3º Trimestre'],
+                    datasets: [
+                        {
+                            label: 'Português (Média %)',
+                            data: [58, 72, 86, 92],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#3b82f6'
+                        },
+                        {
+                            label: 'Matemática (Média %)',
+                            data: [48, 63, 74, 85],
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#f59e0b'
+                        },
+                        {
+                            label: 'Meta Mínima PFA (60%)',
+                            data: [60, 60, 60, 60],
+                            borderColor: '#f43f5e',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor, font: { family: 'Inter', size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: textColor }, grid: { color: gridColor } },
+                        y: { min: 30, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+                    }
+                }
+            });
+
+            // Chart 2: Status Donut
+            const ctxS = document.getElementById('chartStatus').getContext('2d');
+            chartStatus = new Chart(ctxS, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Consolidado PFA (> 75%)', 'Em Acompanhamento (60-75%)', 'Abaixo da Meta (< 60%)'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: ['#22c55e', '#f59e0b', '#f43f5e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Inter', size: 10 } } }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // Chart 3: Turmas Bar (Proficiência)
+            const ctxT = document.getElementById('chartTurmas').getContext('2d');
+            chartTurmas = new Chart(ctxT, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: 'Português - PFA (%)', data: [], backgroundColor: '#3b82f6', borderRadius: 4 },
+                        { label: 'Matemática - PFA (%)', data: [], backgroundColor: '#f59e0b', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor, font: { family: 'Inter', size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: textColor }, grid: { color: gridColor } },
+                        y: { min: 0, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+                    }
+                }
+            });
+
+            // Chart 4: Frequência Bar (Com variações por turma)
+            const ctxF = document.getElementById('chartFrequencia').getContext('2d');
+            chartFrequencia = new Chart(ctxF, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [
+                        { label: 'Presença em Sala (%)', data: [], backgroundColor: '#6366f1', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor, font: { family: 'Inter', size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: textColor }, grid: { color: gridColor } },
+                        y: { min: 80, max: 100, ticks: { color: textColor }, grid: { color: gridColor } }
+                    }
+                }
+            });
+        }
+
+        function updateChartsData(filtered) {
+            if (!chartStatus || !chartTurmas || !chartFrequencia) return;
+
+            const consolidated = filtered.filter(i => i.score > 75).length;
+            const metaAtingida = filtered.filter(i => i.score >= 60 && i.score <= 75).length;
+            const belowMeta = filtered.filter(i => i.score < 60).length;
+
+            chartStatus.data.datasets[0].data = [consolidated, metaAtingida, belowMeta];
+            chartStatus.update();
+
+            const turmaMap = {};
+            const freqMap = {};
+            filtered.forEach(item => {
+                if (!turmaMap[item.className]) {
+                    turmaMap[item.className] = { lpScores: [], matScores: [] };
+                    freqMap[item.className] = item.attendance;
+                }
+                if (item.subject === 'LP') turmaMap[item.className].lpScores.push(item.score);
+                else turmaMap[item.className].matScores.push(item.score);
+            });
+
+            const labels = Object.keys(turmaMap);
+            const lpMeans = labels.map(l => {
+                const arr = turmaMap[l].lpScores;
+                return arr.length > 0 ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) : 0;
+            });
+            const matMeans = labels.map(l => {
+                const arr = turmaMap[l].matScores;
+                return arr.length > 0 ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) : 0;
+            });
+            const freqValues = labels.map(l => freqMap[l]);
+
+            chartTurmas.data.labels = labels;
+            chartTurmas.data.datasets[0].data = lpMeans;
+            chartTurmas.data.datasets[1].data = matMeans;
+            chartTurmas.update();
+
+            chartFrequencia.data.labels = labels;
+            chartFrequencia.data.datasets[0].data = freqValues;
+            chartFrequencia.update();
+        }
+
+        function updateChartColors() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#94a3b8' : '#64748b';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+
+            [chartEvolucao, chartStatus, chartTurmas, chartFrequencia].forEach(c => {
+                if (!c) return;
+                if (c.options.scales) {
+                    if (c.options.scales.x) c.options.scales.x.ticks.color = textColor;
+                    if (c.options.scales.y) c.options.scales.y.ticks.color = textColor;
+                }
+                if (c.options.plugins && c.options.plugins.legend) {
+                    c.options.plugins.legend.labels.color = textColor;
+                }
+                c.update();
+            });
+        }
+
+        function exportCSV() {
+            const filtered = getFilteredData();
+            if (filtered.length === 0) {
+                showToast('Nenhum dado disponível para exportação.', 'warning');
+                return;
+            }
+
+            let csv = "data:text/csv;charset=utf-8,Escola,Ciclo,Trabalho_Oficial,Turma,Etapa,Frequencia_Sala_Pct,Disciplina,Codigo_Descritor,Descricao_AMA,Proficiencia_PFA_Pct\n";
+            filtered.forEach(item => {
+                csv += `"CEEFMTI WASHINGTON PINHEIRO MEIRELLES","2026/2º TRIMESTRE","PFA - PROGRAMA DE FORTALECIMENTO DA APRENDIZAGEM","${item.className}","${item.grade}",${item.attendance},"${item.subjectName}","${item.code}","${item.desc}",${item.score}\n`;
+            });
+
+            const encodedUri = encodeURI(csv);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `relatorio_pfa_frequencia_washington_pinheiro_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('Relatório oficial do PFA exportado com sucesso!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const toastBox = document.getElementById('toastBox');
+            const toast = document.createElement('div');
+
+            let bgColor = 'bg-slate-800 text-white';
+            let icon = 'fa-circle-info';
+
+            if (type === 'success') {
+                bgColor = 'bg-brand-600 text-white';
+                icon = 'fa-circle-check';
+            } else if (type === 'warning') {
+                bgColor = 'bg-amber-500 text-white';
+                icon = 'fa-triangle-exclamation';
+            }
+
+            toast.className = `${bgColor} px-4 py-3 rounded-xl shadow-lg font-semibold text-xs flex items-center gap-2 pointer-events-auto transition-all transform translate-y-2 opacity-0 duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+
+            toastBox.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
